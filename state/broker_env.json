@@ -1,0 +1,8 @@
+{
+  "active_env": "test",
+  "allowed_envs": [
+    "paper",
+    "test",
+    "live"
+  ]
+}

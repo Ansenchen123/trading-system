@@ -1,0 +1,84 @@
+{
+  "market": "tw_stock",
+  "defaultBrokerEnv": "test",
+  "defaultAgentMode": "mock",
+  "supportedInstrumentTypes": ["regular_lot", "odd_lot"],
+  "researchTopics": [
+    "macro_policy",
+    "industry",
+    "single_stock",
+    "news_events",
+    "technical_price_volume",
+    "capital_flow"
+  ],
+  "watchSymbols": ["2330", "2317", "2454", "2382"],
+  "risk": {
+    "max_single_position_pct": 0.2,
+    "max_new_risk_per_day_pct": 0.3,
+    "max_daily_loss_pct": 0.05,
+    "min_liquidity_score": 0.4,
+    "max_order_burst": 5,
+    "max_signal_age_hours": 16
+  },
+  "execution": {
+    "order_style": "limit",
+    "paper_base_currency": "TWD",
+    "default_holding_days": 5
+  },
+  "system": {
+    "managedAgentMode": "mock",
+    "tickIntervalSeconds": 30,
+    "newsCheckIntervalMinutes": 60,
+    "emergencyCooldownMinutes": 120,
+    "openDashboardOnStart": true,
+    "sessions": {
+      "morning": {
+        "start": "08:00",
+        "end": "13:59",
+        "mode": "trade"
+      },
+      "afternoon": {
+        "start": "14:00",
+        "end": "17:59",
+        "mode": "analysis"
+      },
+      "night": {
+        "start": "18:00",
+        "end": "07:59",
+        "mode": "analysis"
+      }
+    },
+    "analysisTopics": {
+      "afternoon": ["news_events", "industry", "technical_price_volume", "capital_flow"],
+      "night": ["macro_policy", "industry", "news_events", "single_stock"]
+    },
+    "newsFeeds": [
+      "https://feeds.reuters.com/reuters/worldNews",
+      "https://feeds.reuters.com/reuters/businessNews",
+      "https://news.google.com/rss/search?q=%E5%8F%B0%E8%82%A1+when:1d&hl=zh-TW&gl=TW&ceid=TW:zh-Hant",
+      "https://news.google.com/rss/search?q=Taiwan+stocks+when:1d&hl=en-US&gl=US&ceid=US:en"
+    ],
+    "emergencyKeywords": [
+      "war",
+      "missile",
+      "tariff",
+      "sanction",
+      "earthquake",
+      "bankruptcy",
+      "default",
+      "circuit breaker",
+      "rate cut",
+      "rate hike",
+      "tsmc",
+      "taiwan",
+      "semiconductor",
+      "export restriction",
+      "chip ban",
+      "trade war",
+      "strike",
+      "martial law"
+    ],
+    "emergencyThreshold": 7
+  }
+}
+

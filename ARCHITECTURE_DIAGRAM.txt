@@ -1,0 +1,51 @@
+trading-system
+==============
+
+Operator
+  |
+  v
+Dashboard (dashboard/server.mjs)
+  |-- reads run artifacts
+  |-- reads starter and runtime state
+  |-- optional managed control loop
+  |
+  v
+Orchestrator
+  |-- run_daily_cycle.mjs
+  |-- run_analysis_cycle.mjs
+  |-- run_emergency_cycle.mjs
+  |
+  +--> Research artifacts
+  +--> Fact-check verdicts
+  +--> Main account decision
+  +--> Hard risk rules
+  +--> Execution request
+  +--> Review and memory update
+  |
+  v
+Broker Service (broker_service/app.py)
+  |-- /health
+  |-- /v1/account
+  |-- /v1/positions
+  |-- /v1/orders
+  |-- /v1/admin/env
+  |-- /v1/admin/kill-switch
+  |-- /v1/decisions/execute
+  |
+  +--> Paper adapter
+  +--> Test adapter
+  +--> Guarded live adapter boundary
+
+State
+  |-- state/account_state.json
+  |-- state/broker_env.json
+  |-- state/kill_switch.json
+  |-- state/risk_state.json
+
+Generated Runtime Data
+  |-- generated run output
+  |-- broker runtime files
+  |-- dashboard status and event files
+  |-- logs
+
+Generated runtime data is intentionally excluded from the public tree.

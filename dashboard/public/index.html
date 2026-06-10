@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>投研交易系統控制台</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="side-rail">
+      <div class="brand-block">
+        <div class="brand-kicker">Trading System</div>
+        <h1>投研交易系統控制台</h1>
+        <p>集中觀察盤別、代理人分工、風控與交易帳本，並可切到交易紀錄分頁追蹤每一筆成交。</p>
+      </div>
+
+      <section class="rail-section">
+        <div class="section-label">系統快照</div>
+        <dl class="key-metrics">
+          <div><dt>最新交易日</dt><dd id="latest-run">-</dd></div>
+          <div><dt>台北時間</dt><dd id="local-clock">-</dd></div>
+          <div><dt>目前時段</dt><dd id="current-session">-</dd></div>
+          <div><dt>目前任務</dt><dd id="active-task">-</dd></div>
+          <div><dt>Broker 環境</dt><dd id="broker-env">-</dd></div>
+          <div><dt>Kill Switch</dt><dd id="kill-switch">-</dd></div>
+        </dl>
+      </section>
+
+      <section class="rail-section">
+        <div class="section-label">可選 Run</div>
+        <div id="run-list" class="run-list"></div>
+      </section>
+
+      <section class="rail-section">
+        <div class="section-label">架構圖</div>
+        <pre id="architecture" class="architecture-text"></pre>
+      </section>
+    </aside>
+
+    <main class="workspace">
+      <section class="hero-strip">
+        <div>
+          <div class="section-label">即時監控</div>
+          <h2>決策流程與交易帳本</h2>
+          <p>總覽頁專注當前運作狀態，交易紀錄頁專門顯示歷史成交與委託，不再把重要資訊埋在 JSON 裡。</p>
+        </div>
+        <div class="hero-actions">
+          <div class="tab-switcher">
+            <button id="tab-overview" class="tab-button active" type="button">總覽</button>
+            <button id="tab-trades" class="tab-button" type="button">交易紀錄</button>
+          </div>
+          <button id="refresh-button" class="primary-button" type="button">立即刷新</button>
+        </div>
+      </section>
+
+      <section id="page-overview" class="page-section active">
+        <section class="summary-grid">
+          <article class="summary-panel emphasis">
+            <div class="panel-label">系統運行狀況</div>
+            <div id="system-summary" class="summary-list"></div>
+          </article>
+          <article class="summary-panel">
+            <div class="panel-label">新聞監控摘要</div>
+            <div id="news-summary" class="summary-list"></div>
+          </article>
+          <article class="summary-panel">
+            <div class="panel-label">帳戶與風控摘要</div>
+            <div id="state-summary" class="summary-list"></div>
+          </article>
+        </section>
+
+        <section class="kpi-grid">
+          <article class="kpi-panel">
+            <div class="panel-label">淨已實現損益</div>
+            <div id="realized-pnl" class="kpi-value">-</div>
+            <div id="realized-pnl-note" class="kpi-note">-</div>
+          </article>
+          <article class="kpi-panel">
+            <div class="panel-label">未實現損益</div>
+            <div id="unrealized-pnl" class="kpi-value">-</div>
+            <div id="unrealized-pnl-note" class="kpi-note">-</div>
+          </article>
+          <article class="kpi-panel">
+            <div class="panel-label">目前持倉檔數</div>
+            <div id="position-count" class="kpi-value">-</div>
+            <div id="position-count-note" class="kpi-note">-</div>
+          </article>
+        </section>
+
+        <section class="workspace-grid">
+          <section class="board-panel">
+            <div class="panel-headline"><h3>持倉明細</h3></div>
+            <div id="positions-panel" class="stream-list"></div>
+          </section>
+          <section class="board-panel">
+            <div class="panel-headline"><h3>最近交易摘要</h3></div>
+            <div id="trade-summary-panel" class="stream-list"></div>
+          </section>
+        </section>
+
+        <section class="workspace-grid">
+          <section class="board-panel wide">
+            <div class="panel-headline">
+              <div>
+                <div class="section-label">代理人分工</div>
+                <h3>代理人任務與目前 Context</h3>
+              </div>
+            </div>
+            <div id="agent-board" class="agent-board"></div>
+          </section>
+
+          <section class="board-panel">
+            <div class="panel-headline">
+              <div>
+                <div class="section-label">系統事件</div>
+                <h3>控制層事件流</h3>
+              </div>
+            </div>
+            <div id="system-events" class="timeline-list"></div>
+          </section>
+        </section>
+
+        <section class="workspace-grid">
+          <section class="board-panel wide">
+            <div class="panel-headline">
+              <div>
+                <div class="section-label">決策時間線</div>
+                <h3>Run 內部事件流</h3>
+              </div>
+            </div>
+            <div id="timeline" class="timeline-list"></div>
+          </section>
+
+          <section class="board-panel">
+            <div class="panel-headline">
+              <div>
+                <div class="section-label">長期記憶</div>
+                <h3>記憶摘要</h3>
+              </div>
+            </div>
+            <pre id="memory-output" class="memory-block"></pre>
+          </section>
+        </section>
+
+        <section class="workspace-grid">
+          <section class="board-panel"><div class="panel-headline"><h3>研究輸出</h3></div><div id="research-output" class="stream-list"></div></section>
+          <section class="board-panel"><div class="panel-headline"><h3>事實查核</h3></div><div id="factcheck-output" class="stream-list"></div></section>
+          <section class="board-panel"><div class="panel-headline"><h3>交易決策</h3></div><div id="decision-output" class="stream-list"></div></section>
+          <section class="board-panel"><div class="panel-headline"><h3>執行結果</h3></div><div id="execution-output" class="stream-list"></div></section>
+          <section class="board-panel"><div class="panel-headline"><h3>盤後統整</h3></div><div id="analysis-output" class="stream-list"></div></section>
+          <section class="board-panel"><div class="panel-headline"><h3>緊急模式</h3></div><div id="emergency-output" class="stream-list"></div></section>
+          <section class="board-panel wide"><div class="panel-headline"><h3>復盤</h3></div><div id="review-output" class="stream-list"></div></section>
+        </section>
+      </section>
+
+      <section id="page-trades" class="page-section">
+        <section class="board-panel">
+          <div class="panel-headline">
+            <div>
+              <div class="section-label">交易帳本</div>
+              <h3>歷史交易紀錄</h3>
+            </div>
+          </div>
+          <div id="trade-records" class="trade-table"></div>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

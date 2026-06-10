@@ -1,0 +1,13 @@
+{
+  "name": "trading-system",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "daily": "node orchestrator/run_daily_cycle.mjs",
+    "analysis": "node orchestrator/run_analysis_cycle.mjs",
+    "emergency": "node orchestrator/run_emergency_cycle.mjs",
+    "dashboard": "node dashboard/server.mjs",
+    "system": "node dashboard/server.mjs",
+    "test:node": "node --test tests/orchestrator.test.mjs"
+  }
+}

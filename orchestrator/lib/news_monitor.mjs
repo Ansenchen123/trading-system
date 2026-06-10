@@ -1,3 +1,4 @@
+import path from 'node:path';
 import { appendJsonLine, ensureDir, isoDate, readJson, writeJson } from './fs_utils.mjs';
 
 function decodeXml(value) {
@@ -113,13 +114,13 @@ export async function fetchNewsSnapshot({ rootDir, config, now = new Date() }) {
     feed_errors: feedErrors,
   };
 
-  const runRoot = `${rootDir}\\runs\\${snapshot.run_date}`;
-  const newsDir = `${runRoot}\\news`;
+  const runRoot = path.join(rootDir, 'runs', snapshot.run_date);
+  const newsDir = path.join(runRoot, 'news');
   ensureDir(newsDir);
   const stamp = snapshot.checked_at.replace(/[:.]/g, '-');
-  const snapshotPath = `${newsDir}\\news_${stamp}.json`;
+  const snapshotPath = path.join(newsDir, `news_${stamp}.json`);
   writeJson(snapshotPath, snapshot);
-  appendJsonLine(`${rootDir}\\state\\system_events.jsonl`, {
+  appendJsonLine(path.join(rootDir, 'state', 'system_events.jsonl'), {
     timestamp: snapshot.checked_at,
     stage: 'news_checked',
     urgent: snapshot.urgent,
@@ -127,7 +128,7 @@ export async function fetchNewsSnapshot({ rootDir, config, now = new Date() }) {
     snapshot_path: snapshotPath,
   });
 
-  const monitorPath = `${rootDir}\\state\\news_monitor.json`;
+  const monitorPath = path.join(rootDir, 'state', 'news_monitor.json');
   const current = readJson(monitorPath, {});
   writeJson(monitorPath, {
     ...current,

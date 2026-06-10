@@ -1,4 +1,5 @@
 # trading-system
+![CI](https://github.com/Ansenchen123/trading-system/actions/workflows/ci.yml/badge.svg)
 
 An automated Taiwan equities workflow with a Node.js orchestrator, a Python broker service, a local dashboard, and focused tests around the decision and execution boundary.
 

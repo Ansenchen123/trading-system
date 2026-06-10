@@ -5,6 +5,10 @@ An automated Taiwan equities workflow with a Node.js orchestrator, a Python brok
 
 This project is not a production trading bot. Paper and test environments are file-backed. The live broker adapter is intentionally guarded: real account onboarding, order mapping, certificate handling, and final live execution approval must be completed and reviewed before use.
 
+## Screenshot
+
+![Trading system dashboard overview](docs/screenshots/dashboard.png)
+
 ## Architecture
 
 - `orchestrator/` runs daily, analysis, and emergency cycles.
